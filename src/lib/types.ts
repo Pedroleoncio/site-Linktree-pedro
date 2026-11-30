@@ -52,3 +52,34 @@ export interface LinkPerfil {
 }
 
 export type Tabela = 'produtos' | 'ebooks_gratuitos' | 'links'
+
+// ---------- Blog / jornal ----------
+export type Editoria = 'ia' | 'dicas' | 'automacao' | 'carreira' | 'ferramentas'
+
+export const EDITORIAS: { value: Editoria; label: string; icone: string }[] = [
+  { value: 'ia', label: 'IA na prática', icone: 'bulb' },
+  { value: 'dicas', label: 'Dicas rápidas', icone: 'fire' },
+  { value: 'automacao', label: 'Automação', icone: 'cogs' },
+  { value: 'carreira', label: 'Carreira em TI', icone: 'graduate' },
+  { value: 'ferramentas', label: 'Ferramentas', icone: 'code-alt' },
+]
+
+/** 'materia' = texto completo com página própria; 'dica' = nota curta exibida como cartão na capa. */
+export type FormatoPost = 'materia' | 'dica'
+export type StatusPost = 'rascunho' | 'publicado'
+
+export interface Post {
+  id: string
+  slug: string
+  titulo: string
+  resumo: string
+  conteudo: string // Markdown
+  capa_url: string | null
+  editoria: Editoria
+  formato: FormatoPost
+  tags: string[]
+  autor: string
+  destaque: boolean // candidata a manchete
+  status: StatusPost
+  publicado_em: string // ISO; data futura = agendado
+}

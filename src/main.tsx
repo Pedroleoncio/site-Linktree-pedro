@@ -15,6 +15,9 @@ import { Portfolio } from './pages/Portfolio'
 // Admin carregado sob demanda: visitante comum não baixa o código do painel.
 const Admin = lazy(() => import('./pages/admin/Admin').then((m) => ({ default: m.Admin })))
 const Login = lazy(() => import('./pages/admin/Login').then((m) => ({ default: m.Login })))
+// Blog também sob demanda: o renderizador de Markdown só é baixado por quem abre o blog.
+const BlogCapa = lazy(() => import('./pages/Blog').then((m) => ({ default: m.BlogCapa })))
+const BlogMateria = lazy(() => import('./pages/Blog').then((m) => ({ default: m.BlogMateria })))
 
 function NaoEncontrado() {
   return (
@@ -41,6 +44,8 @@ createRoot(document.getElementById('root')!).render(
               {/* servicos.html original exibia o mesmo conteúdo da mentoria */}
               <Route path="servicos" element={<MentoriaLista />} />
               <Route path="portfolio" element={<Portfolio />} />
+              <Route path="blog" element={<BlogCapa />} />
+              <Route path="blog/:slug" element={<BlogMateria />} />
               <Route path="admin/login" element={<Login />} />
               <Route path="admin/*" element={<Admin />} />
 

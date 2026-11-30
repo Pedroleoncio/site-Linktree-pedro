@@ -16,7 +16,7 @@ Sem configurar nada, o site já funciona com os dados de `src/data/seed.ts` (o c
 ## Ativar o admin (Supabase)
 
 1. Crie um projeto em <https://supabase.com>.
-2. **SQL Editor** → rode `supabase/schema.sql` e depois `supabase/seed.sql`.
+2. **SQL Editor** → rode `supabase/schema.sql`, `supabase/seed.sql`, `supabase/blog.sql` e (opcional, matérias de teste) `supabase/seed-blog.sql`.
 3. **Authentication > Users > Add user** → crie seu usuário (e-mail + senha forte, "Auto confirm").
 4. Rode `supabase/criar-admin.sql` trocando `[SEU-EMAIL-AQUI]`.
 5. **Authentication > Providers > Email** → desative *Allow new users to sign up*.
@@ -34,10 +34,20 @@ Sem configurar nada, o site já funciona com os dados de `src/data/seed.ts` (o c
 | `/ebooks` | E-books gratuitos (download) + e-books pagos |
 | `/cursos` | Produtos do tipo curso |
 | `/mentoria`, `/mentoria/:slug` | Trilhas de mentoria (conteúdo em `src/data/mentorias.ts`) |
-| `/portfolio` | Links agrupados (portfólio, redes, comunidade, contato) |
-| `/admin` | Painel: Loja · E-books gratuitos · Links |
+| `/portfolio` | Portfólio pessoal (conteúdo em `src/data/portfolio.ts`) + links |
+| `/blog` | Capa do jornal *Workspaceti News*: manchete, últimas, dicas rápidas, editorias, busca (`?editoria=`, `?tag=`, `?q=`) |
+| `/blog/:slug` | Matéria: sumário, barra de leitura, compartilhamento, "leia também" |
+| `/admin` | Painel: Blog · Loja · E-books gratuitos · Links |
 
 Os endereços antigos (`/ebooks.html`, `/crescimento.html` etc.) redirecionam para as rotas novas.
+
+## Blog (Workspaceti News)
+
+- Nome, slogan e data da Edição nº 1: `src/data/jornal.ts`. Editorias: `EDITORIAS` em `src/lib/types.ts` (se mudar, ajuste também o `check` em `supabase/blog.sql`).
+- Texto em Markdown. **Data futura = agendado**: o RLS só libera a matéria ao público quando a data chega.
+- **Manchete** = a matéria mais recente marcada como "candidata a manchete" (ou a mais recente, se nenhuma estiver marcada).
+- **Prévia ao compartilhar** (WhatsApp/LinkedIn): `api/blog-meta.ts` (função da Vercel) injeta título, resumo e capa da matéria no HTML de `/blog/:slug`. Na Vercel, cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em *Environment Variables* — a função usa as mesmas variáveis.
+- Matérias de teste: `src/data/seed-blog.ts` (modo local). Após editar, `node scripts/gerar-seed-blog.ts` regenera `supabase/seed-blog.sql`.
 
 ## Paleta (tokens em `src/styles/index.css`)
 

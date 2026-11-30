@@ -8,6 +8,7 @@ import {
 } from '../../lib/types'
 import { Icon, ICONES_LINK } from '../../components/Icon'
 import { Gerenciador } from './Gerenciador'
+import { AdminBlog } from './AdminBlog'
 import { Campo, CampoArquivo, Check } from './campos'
 
 function Produtos() {
@@ -147,6 +148,7 @@ function Links() {
 }
 
 const ABAS = [
+  { to: 'blog', label: 'Blog' },
   { to: 'produtos', label: 'Loja' },
   { to: 'ebooks', label: 'E-books gratuitos' },
   { to: 'links', label: 'Links' },
@@ -175,7 +177,7 @@ export function Admin() {
         {ABAS.map((a) => (
           <NavLink
             key={a.to}
-            to={a.to}
+            to={`/admin/${a.to}`}
             className={({ isActive }) =>
               `whitespace-nowrap rounded-full px-4 py-1.5 text-sm ${isActive ? 'bg-cyan text-navy-950' : 'text-white/80 hover:text-cyan'}`
             }
@@ -186,10 +188,11 @@ export function Admin() {
       </nav>
 
       <Routes>
-        <Route index element={<Navigate to="produtos" replace />} />
+        <Route index element={<Navigate to="/admin/blog" replace />} />
         <Route path="produtos" element={<Produtos />} />
         <Route path="ebooks" element={<EbooksGratis />} />
         <Route path="links" element={<Links />} />
+        <Route path="blog" element={<AdminBlog />} />
       </Routes>
     </div>
   )

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { FaBars, FaChevronDown, FaXmark } from 'react-icons/fa6'
+import { FaBars, FaChevronDown, FaLock, FaXmark } from 'react-icons/fa6'
 import { useLista } from '../lib/data'
 import type { LinkPerfil } from '../lib/types'
 import { Icon } from './Icon'
@@ -11,6 +11,7 @@ const MENU = [
   { to: '/ebooks', label: 'E-books' },
   { to: '/cursos', label: 'Cursos' },
   { to: '/mentoria', label: 'Mentoria' },
+  { to: '/blog', label: 'Blog' },
 ]
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
@@ -63,7 +64,7 @@ function PortfolioMenu({ links, onNavigate }: { links: LinkPerfil[]; onNavigate?
             }}
             className="mt-1 block rounded-xl border-t border-white/10 px-3 py-2 text-xs text-cyan hover:bg-white/5"
           >
-            Ver todos os links →
+            Ver meu portfólio →
           </Link>
         </div>
       )}
@@ -135,6 +136,9 @@ export function Layout() {
           ))}
         </div>
         © {new Date().getFullYear()} Workspaceti
+        <Link to="/admin/login" aria-label="Área administrativa" title="Área administrativa" className="ml-2 inline-block align-middle text-white/20 hover:text-cyan">
+          <FaLock className="text-[10px]" />
+        </Link>
       </footer>
     </div>
   )

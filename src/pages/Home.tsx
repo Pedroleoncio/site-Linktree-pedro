@@ -9,6 +9,7 @@ const ATALHOS = [
   { to: '/loja', icone: 'store', label: 'Loja' },
   { to: '/cursos', icone: 'graduation-cap', label: 'Cursos' },
   { to: '/ebooks', icone: 'book', label: 'eBooks' },
+  { to: '/blog', icone: 'globe', label: 'Blog · Workspaceti News' },
   { to: '/mentoria', icone: 'bullseye', label: 'Mentoria' },
   { to: '/servicos', icone: 'code-alt', label: 'Serviços' },
 ]
